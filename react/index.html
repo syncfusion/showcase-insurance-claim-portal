@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit an Insurance Claim · Cubeflakes</title>
+    <script>
+      // Apply the persisted theme before any stylesheet loads so the
+      // startup screen and the first React paint match the active
+      // theme. The ThemeProvider re-applies this on mount.
+      (function () {
+        try {
+          var stored = localStorage.getItem('cubeflakes.theme');
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var mode = dark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = mode;
+          if (dark) document.documentElement.classList.add('e-dark-mode');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <style>
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      html[data-theme="light"], html[data-theme="light"] body { background: #f6f8fb; color: #172033; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #0f172a; color: #e5e7eb; }
+      .app-boot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+        height: 100%;
+      }
+      .app-boot__ring {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 3px solid currentColor;
+        border-top-color: transparent;
+        opacity: 0.65;
+        animation: app-boot-spin 0.9s linear infinite;
+      }
+      .app-boot__text {
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0.85;
+      }
+      @keyframes app-boot-spin {
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-boot__ring { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="app-boot" role="status" aria-live="polite">
+        <div class="app-boot__ring" aria-hidden="true"></div>
+        <div class="app-boot__text">Loading Cubeflakes…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

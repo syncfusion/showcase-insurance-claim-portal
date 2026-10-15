@@ -1,0 +1,302 @@
+.gen {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  background: var(--color-sf-bg-primary);
+  color: var(--color-sf-fg-primary);
+  font-family: var(--sf-font-sans);
+}
+
+.gen__empty {
+  margin: auto;
+  color: var(--color-sf-fg-secondary);
+  font-size: 14px;
+}
+
+.gen__topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-space-3);
+  min-height: 64px;
+  padding: var(--sf-space-2) var(--sf-space-5);
+  border-bottom: 1px solid var(--color-sf-border-primary);
+  background: var(--color-sf-bg-surface);
+  z-index: 2;
+}
+
+/* Topbar buttons. The back button is icon-only (gen__back) and is
+   sized to a compact square so it lines up with the brand mark in the
+   shared AppHeader. The Reset and Submit buttons in the toolbar-actions
+   group render an icon + a text label, so we deliberately do NOT clamp
+   their size here — they stay on the Syncfusion default. The previous
+   "every e-flat in the topbar is 40x40" rule was a bug: it also forced
+   the Reset button (icon + "Reset" text) into a 40x40 box and made the
+   label overlap. */
+.gen__topbar .gen__back.e-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--sf-radius-md);
+}
+.gen__topbar .gen__back.e-btn .e-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.gen__topbar .gen__toolbar-actions .e-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+}
+
+.gen__document-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-sf-fg-primary);
+  line-height: 1.25;
+}
+
+.gen__document-title strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gen__document-title span {
+  max-width: min(34vw, 420px);
+  overflow: hidden;
+  color: var(--color-sf-fg-secondary);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gen__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-sf-fg-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gen__toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  margin-left: auto;
+}
+
+.gen__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-sf-fg-warning-primary);
+}
+.gen__status-dot--ready {
+  background: var(--color-sf-fg-success-primary);
+}
+.gen__status-dot--error {
+  background: var(--color-sf-fg-danger-primary);
+}
+
+.gen__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: var(--color-sf-bg-surface-muted);
+}
+
+.gen__body .e-pv-viewer {
+  border: 0;
+}
+
+.gen__next-field-tab {
+  position: absolute;
+  z-index: 1000;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 45px !important;
+  height: 36px !important;
+  padding: 0 13px 0 0 !important;
+  background: var(--color-sf-fg-brand-primary) !important;
+  color: var(--sf-color-white) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 70% 0, 100% 50%, 70% 100%, 0 100%);
+  transform: translateY(-50%);
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+.gen__next-field-tab:hover {
+  background: var(--color-sf-fg-brand-hover) !important;
+}
+.gen__next-field-tab:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+.gen__next-field-tab:focus-visible {
+  outline: 3px solid var(--color-sf-fg-brand-primary);
+  outline-offset: 3px;
+}
+.gen__next-field-tab .e-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.gen__toast {
+  background: var(--color-sf-bg-warning-primary);
+  color: var(--color-sf-fg-warning-primary);
+  border: 1px solid var(--color-sf-fg-warning-primary);
+  border-radius: var(--sf-radius-md);
+  padding: var(--sf-space-2) var(--sf-space-3);
+  margin: var(--sf-space-2) var(--sf-space-5) 0;
+  font-size: 13px;
+}
+
+.gen__submit-error {
+  color: var(--color-sf-fg-danger-primary);
+  background: var(--color-sf-bg-danger-primary);
+  border: 1px solid var(--color-sf-fg-danger-primary);
+  border-radius: var(--sf-radius-md);
+  padding: var(--sf-space-2) var(--sf-space-3);
+  margin: var(--sf-space-2) var(--sf-space-5) 0;
+  font-size: 13px;
+}
+
+.gen__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--sf-space-3);
+  background: color-mix(in srgb, var(--color-sf-bg-surface) 85%, transparent);
+  color: var(--color-sf-fg-primary);
+  z-index: 5;
+}
+
+.gen__spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--color-sf-fg-brand-primary);
+  border-top-color: transparent;
+  animation: gen-spin 0.9s linear infinite;
+}
+@keyframes gen-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gen__spinner { animation: none; }
+}
+
+.gen__error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sf-space-3);
+  text-align: center;
+  padding: var(--sf-space-5);
+  color: var(--color-sf-fg-primary);
+  background: var(--color-sf-bg-surface);
+  z-index: 5;
+}
+.gen__error strong {
+  font-size: 18px;
+  color: var(--color-sf-fg-danger-primary);
+}
+.gen__error p {
+  color: var(--color-sf-fg-secondary);
+  max-width: 480px;
+}
+
+.gen__success {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.4fr) minmax(280px, 1fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--sf-space-9) var(--sf-space-6);
+  box-sizing: border-box;
+}
+
+.gen__success-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-4);
+  color: var(--color-sf-fg-primary);
+}
+.gen__success-copy h1 {
+  font-family: var(--sf-font-sans);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-sf-fg-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+.gen__success-copy p {
+  color: var(--color-sf-fg-secondary);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.gen__success-actions {
+  display: flex;
+  gap: var(--sf-space-3);
+  margin-top: var(--sf-space-3);
+  flex-wrap: wrap;
+}
+.gen__success-actions .e-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+}
+
+.gen__success-illustration {
+  width: 100%;
+  max-height: 420px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .gen__topbar {
+    flex-wrap: wrap;
+    padding: var(--sf-space-2) var(--sf-space-4);
+  }
+  .gen__status {
+    order: 4;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .gen__success {
+    grid-template-columns: 1fr;
+    padding: var(--sf-space-7) var(--sf-space-4);
+  }
+  .gen__success-illustration {
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 520px) {
+  .gen__success {
+    gap: var(--sf-space-5);
+    padding-inline: var(--sf-space-3);
+  }
+}
+

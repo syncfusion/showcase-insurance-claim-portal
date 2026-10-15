@@ -1,0 +1,102 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sf-space-3);
+  min-height: 64px;
+  padding: var(--sf-space-2) var(--sf-space-5);
+  background: var(--app-header-bg);
+  border-bottom: 1px solid var(--app-header-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-family: var(--sf-font-sans);
+}
+
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  text-decoration: none;
+  border-radius: var(--sf-radius-sm);
+  padding: var(--sf-space-1) var(--sf-space-2);
+  margin-left: calc(-1 * var(--sf-space-2));
+  transition: background 0.15s ease;
+  color: var(--color-sf-fg-primary);
+}
+.app-header__brand:hover {
+  background: var(--color-sf-bg-surface-hover);
+  text-decoration: none;
+}
+.app-header__brand:focus-visible {
+  outline: 2px solid var(--color-sf-focus-ring);
+  outline-offset: 2px;
+}
+
+.app-header__brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sf-radius-sm);
+  background: var(--color-sf-bg-brand-subtle);
+  color: var(--color-sf-fg-brand-primary);
+  flex: 0 0 auto;
+}
+.app-header__brand-icon svg {
+  display: block;
+}
+
+.app-header__brand-text {
+  font-family: var(--sf-font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--color-sf-fg-primary);
+  line-height: 1;
+}
+
+.app-header__spacer {
+  flex: 1;
+}
+
+.app-header__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+}
+
+.app-header__theme {
+  /* Syncfusion button host */
+}
+
+.app-header__theme .e-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sf-radius-md);
+}
+
+.app-header__theme .e-btn .e-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.app-header__theme .e-btn .e-btn-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .app-header {
+    padding: var(--sf-space-2) var(--sf-space-3);
+  }
+  .app-header__brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .app-header__brand-text {
+    font-size: 15px;
+  }
+}

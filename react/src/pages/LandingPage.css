@@ -1,0 +1,261 @@
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 64px);
+  background: var(--color-sf-bg-surface);
+  color: var(--color-sf-fg-primary);
+  font-family: var(--sf-font-sans);
+}
+
+.landing__hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.2fr);
+  align-items: center;
+  gap: 64px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--sf-space-9) var(--sf-space-7);
+  box-sizing: border-box;
+}
+
+.landing__hero-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.landing__hero-illustration img {
+  max-width: 100%;
+  max-height: 460px;
+  height: auto;
+  display: block;
+}
+
+.landing__hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.landing__title {
+  font-family: var(--sf-font-sans);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -1.2px;
+  color: var(--color-sf-fg-primary);
+  margin: 0;
+  font-weight: 600;
+}
+
+.landing__lede {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-sf-fg-secondary);
+  max-width: 560px;
+}
+
+.landing__prompt {
+  margin: var(--sf-space-2) 0 0;
+  font-size: 15px;
+  color: var(--color-sf-fg-primary);
+}
+
+.landing__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.landing__signing {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-sf-border-brand);
+  border-radius: var(--sf-radius-lg);
+  background: var(--color-sf-bg-brand-subtle);
+}
+
+.landing__signing-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--sf-radius-md);
+  color: var(--color-sf-fg-brand-primary);
+  background: var(--color-sf-bg-surface);
+}
+
+.landing__signing-kicker {
+  margin: 0 0 5px;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--color-sf-fg-brand-primary);
+}
+
+.landing__signing-content h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--color-sf-fg-primary);
+}
+
+.landing__signing-description {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-sf-fg-secondary);
+}
+
+.landing__signing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  color: var(--color-sf-fg-brand-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing__signing-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.landing__signing-link:focus-visible {
+  outline: 2px solid var(--color-sf-focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Syncfusion Card is a CSS-only primitive. We re-style its inner
+   layout for the claim-type selection. */
+.landing__card.e-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: var(--sf-space-6) var(--sf-space-4);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--sf-radius-lg);
+  color: var(--color-sf-fg-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: var(--app-card-shadow);
+}
+
+.landing__card.e-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-card-shadow);
+  border-color: var(--color-sf-border-brand);
+  text-decoration: none;
+}
+
+.landing__card.e-card:focus-visible {
+  outline: 2px solid var(--color-sf-focus-ring);
+  outline-offset: 2px;
+}
+
+.landing__card-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--color-sf-fg-brand-primary);
+  background: var(--color-sf-bg-brand-subtle);
+  border-radius: var(--sf-radius-md);
+}
+.landing__card-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.landing__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.landing__card-label {
+  font-family: var(--sf-font-sans);
+  font-size: 17px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+  color: var(--color-sf-fg-primary);
+}
+
+.landing__card-sub {
+  font-size: 12px;
+  color: var(--color-sf-fg-secondary);
+}
+
+.landing__card-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-sf-fg-brand-primary);
+  transition: transform 0.18s ease;
+}
+
+.landing__card.e-card:hover .landing__card-arrow {
+  transform: translateX(3px);
+}
+
+.landing__footer {
+  text-align: center;
+  padding: var(--sf-space-4) var(--sf-space-5);
+  border-top: 1px solid var(--color-sf-border-primary);
+  font-size: 12px;
+  color: var(--color-sf-fg-secondary);
+  background: var(--color-sf-bg-surface);
+}
+
+@media (max-width: 960px) {
+  .landing__hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: var(--sf-space-7) var(--sf-space-5) var(--sf-space-8);
+  }
+
+  .landing__title {
+    font-size: 34px;
+  }
+
+  .landing__hero-illustration img {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  .landing__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .landing__signing {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 11px;
+    padding: 15px;
+  }
+
+  .landing__signing-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .landing__title {
+    font-size: 28px;
+  }
+}

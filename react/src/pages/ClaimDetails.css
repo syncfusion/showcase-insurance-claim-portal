@@ -1,0 +1,190 @@
+.claim {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 64px);
+  background: var(--color-sf-bg-surface);
+  color: var(--color-sf-fg-primary);
+  font-family: var(--sf-font-sans);
+}
+
+.claim__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(420px, 2fr);
+  align-items: center;
+  gap: 48px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--sf-space-7) var(--sf-space-6) var(--sf-space-9);
+  box-sizing: border-box;
+}
+
+.claim__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: var(--sf-space-2);
+}
+
+.claim__progress {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.claim__progress-step {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-sf-border-primary);
+}
+
+.claim__progress-step--active {
+  background: var(--color-sf-fg-brand-primary);
+}
+
+.claim__progress-step--done {
+  background: var(--color-sf-fg-brand-hover);
+}
+
+.claim__progress-label {
+  align-self: flex-start;
+  max-width: 260px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-sf-fg-primary);
+  font-family: var(--sf-font-sans);
+}
+
+.claim__illustration {
+  width: 100%;
+  max-width: 420px;
+  margin-top: var(--sf-space-5);
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.claim__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-5);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--sf-radius-lg);
+  padding: var(--sf-space-7) var(--sf-space-6);
+  box-shadow: var(--app-card-shadow);
+}
+
+.claim__heading {
+  font-family: var(--sf-font-sans);
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  margin: 0;
+  color: var(--color-sf-fg-primary);
+  font-weight: 600;
+}
+
+.claim__sub {
+  margin: 0;
+  color: var(--color-sf-fg-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.claim__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sf-space-5);
+}
+
+.claim__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-2);
+  min-width: 0;
+}
+
+.claim__field--full {
+  grid-column: 1 / -1;
+}
+
+.claim__field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-sf-fg-primary);
+}
+
+.claim__error {
+  color: var(--color-sf-fg-danger-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Syncfusion inputs stretch to the column width */
+.claim__field .e-input-group,
+.claim__field .e-ddl,
+.claim__field .e-datepicker.e-control-wrapper,
+.claim__field .e-float-input.e-input-group {
+  width: 100%;
+}
+
+.claim__field .e-input-group.e-error,
+.claim__field .e-float-input.e-input-group.e-error,
+.claim__field .e-ddl.e-error,
+.claim__field .e-datepicker.e-control-wrapper.e-error {
+  border-color: var(--color-sf-fg-danger-primary);
+}
+
+.claim__field textarea.e-input,
+.claim__field .e-float-input textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.claim__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sf-space-4);
+  border-top: 1px solid var(--color-sf-border-primary);
+  padding-top: var(--sf-space-5);
+}
+
+.claim__hint {
+  font-size: 13px;
+  color: var(--color-sf-fg-secondary);
+}
+
+.claim__action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sf-space-3);
+  flex-wrap: wrap;
+}
+
+.claim__action-buttons .e-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+}
+
+@media (max-width: 960px) {
+  .claim__body {
+    grid-template-columns: 1fr;
+    gap: var(--sf-space-5);
+    padding: var(--sf-space-5) var(--sf-space-4) var(--sf-space-7);
+  }
+  .claim__form {
+    padding: var(--sf-space-5) var(--sf-space-4);
+  }
+  .claim__grid {
+    grid-template-columns: 1fr;
+  }
+}

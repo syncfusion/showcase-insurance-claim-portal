@@ -1,0 +1,164 @@
+/* Syncfusion Tailwind 3 theme overrides.
+   The Tailwind 3 bundle defines its own primary palette and font stack.
+   We re-skin the bundle's brand variables with our app tokens so
+   ButtonComponent / TextBox / DropDownList / DatePicker match the rest
+   of the app in both light and dark. Selectors target the html element
+   so they outrank the bundle's :root. */
+
+html {
+  /* Brand primary */
+  --color-sf-primary-bg-color: var(--color-sf-fg-brand-primary);
+  --color-sf-primary-border-color: var(--color-sf-fg-brand-primary);
+  --color-sf-primary-text: var(--color-sf-fg-brand-primary);
+  --color-sf-primary-hover-bg-color: var(--color-sf-fg-brand-hover);
+  --color-sf-primary-hover-border-color: var(--color-sf-fg-brand-hover);
+  --color-sf-primary-pressed-bg-color: var(--color-sf-fg-brand-hover);
+  --color-sf-primary-pressed-border-color: var(--color-sf-fg-brand-hover);
+  --color-sf-primary-font: var(--sf-font-sans);
+
+  /* Surfaces / text */
+  --color-sf-bg-color: var(--color-sf-bg-surface);
+  --color-sf-bg-color-1: var(--color-sf-bg-primary);
+  --color-sf-bg-color-2: var(--color-sf-bg-surface-muted);
+  --color-sf-content-text-color: var(--color-sf-fg-primary);
+  --color-sf-content-text-color-1: var(--color-sf-fg-secondary);
+  --color-sf-border-color: var(--color-sf-border-primary);
+  --color-sf-border-color-1: var(--color-sf-border-strong);
+
+  /* Hover / focus */
+  --color-sf-hover-bg: var(--color-sf-bg-surface-hover);
+  --color-sf-active-bg: var(--color-sf-bg-brand-subtle);
+  --color-sf-active-color: var(--color-sf-fg-brand-primary);
+  --color-sf-outline-focus: var(--color-sf-focus-ring);
+
+  /* Default font for the whole bundle */
+  font-family: var(--sf-font-sans);
+  color: var(--color-sf-fg-primary);
+  background: var(--color-sf-bg-primary);
+}
+
+/* App surface (body) follows the theme */
+html,
+body {
+  background: var(--color-sf-bg-primary);
+  color: var(--color-sf-fg-primary);
+}
+
+/* Make the Page surface look like our card */
+.e-card {
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  box-shadow: var(--app-card-shadow);
+  border-radius: var(--sf-radius-lg);
+  color: var(--color-sf-fg-primary);
+}
+.e-card .e-card-header {
+  color: var(--color-sf-fg-primary);
+}
+.e-card .e-card-header-title,
+.e-card .e-card-sub-title,
+.e-card .e-card-content {
+  color: var(--color-sf-fg-primary);
+}
+
+/* Buttons follow our brand in both themes */
+.e-btn.e-primary,
+.e-btn.e-primary:hover,
+.e-btn.e-primary:focus {
+  background-color: var(--color-sf-fg-brand-primary);
+  border-color: var(--color-sf-fg-brand-primary);
+  color: var(--sf-color-white);
+}
+
+.e-btn.e-outline,
+.e-btn.e-outline:hover,
+.e-btn.e-outline:focus {
+  background-color: transparent;
+  border-color: var(--color-sf-border-strong);
+  color: var(--color-sf-fg-primary);
+}
+.e-btn.e-outline:hover {
+  background-color: var(--color-sf-bg-surface-hover);
+  border-color: var(--color-sf-fg-brand-primary);
+  color: var(--color-sf-fg-brand-primary);
+}
+
+.e-btn.e-flat,
+.e-btn.e-flat:hover,
+.e-btn.e-flat:focus {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-sf-fg-primary);
+}
+.e-btn.e-flat:hover {
+  background-color: var(--color-sf-bg-surface-hover);
+  color: var(--color-sf-fg-brand-primary);
+}
+
+/* Inputs follow the app's surface */
+.e-input-group,
+.e-input-group input.e-input,
+.e-float-input input,
+.e-float-input textarea,
+textarea.e-input,
+.e-ddl,
+.e-datepicker {
+  background: var(--color-sf-bg-surface);
+  color: var(--color-sf-fg-primary);
+  font-family: var(--sf-font-sans);
+}
+
+.e-input-group:not(.e-float-icon-left):not(.e-float-icon-right),
+.e-input-group.e-control-wrapper,
+.e-float-input.e-input-group,
+.e-ddl.e-control-wrapper,
+.e-datepicker.e-control-wrapper,
+textarea.e-input {
+  border-color: var(--color-sf-border-primary);
+}
+
+.e-input-group .e-input,
+.e-float-input input,
+textarea.e-input,
+.e-datepicker .e-datepicker input,
+.e-ddl .e-dropdownlist {
+  color: var(--color-sf-fg-primary) !important;
+}
+
+.e-input-group .e-input::placeholder,
+.e-float-input input::placeholder,
+textarea.e-input::placeholder,
+.e-datepicker input::placeholder {
+  color: var(--color-sf-fg-secondary);
+}
+
+.e-input-group.e-focus,
+.e-ddl.e-focus,
+.e-datepicker.e-control-wrapper.e-focus,
+.e-float-input.e-input-focus {
+  border-color: var(--color-sf-fg-brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sf-fg-brand-primary) 20%, transparent);
+}
+
+/* Lucide icons inside Syncfusion buttons keep currentColor */
+.e-btn svg,
+.e-btn .e-btn-icon svg {
+  color: inherit;
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Focus visibility for any control */
+*:focus-visible {
+  outline: 2px solid var(--color-sf-focus-ring);
+  outline-offset: 2px;
+}
+.e-btn:focus-visible,
+.e-input-group:focus-visible,
+.e-ddl:focus-visible,
+.e-datepicker:focus-visible {
+  outline: 2px solid var(--color-sf-focus-ring);
+  outline-offset: 2px;
+}

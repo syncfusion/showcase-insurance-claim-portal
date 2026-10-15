@@ -1,0 +1,91 @@
+/* App-wide styles.
+   Order matters: tokens (BDS) first, then the Syncfusion Tailwind 3
+   bundle (which defines its own --color-sf-* variables for the controls
+   it ships with), then our overrides that re-skin the bundle to match
+   our brand in both light and dark. */
+
+@import './styles/tokens.css';
+@import '@syncfusion/ej2-tailwind3-theme/styles/tailwind3.css';
+@import './styles/syncfusion-overrides.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--sf-font-sans);
+  color: var(--color-sf-fg-primary);
+  background: var(--color-sf-bg-primary);
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-sf-bg-primary);
+  color: var(--color-sf-fg-primary);
+  font: 16px/1.55 var(--sf-font-sans);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-family: var(--sf-font-sans);
+  color: var(--color-sf-fg-primary);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-sf-fg-brand-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Per-route loading fallback. Renders a visible spinner and label
+   inside the app shell so the visitor always sees that the app is
+   working, never a half-laid-out page. */
+.page-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60svh;
+  color: var(--color-sf-fg-secondary);
+  font-family: var(--sf-font-sans);
+}
+.page-fallback__spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--color-sf-fg-brand-primary);
+  border-top-color: transparent;
+  animation: page-fallback-spin 0.9s linear infinite;
+}
+.page-fallback__text {
+  font-size: 14px;
+  font-weight: 500;
+}
+@keyframes page-fallback-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-fallback__spinner { animation: none; }
+}
